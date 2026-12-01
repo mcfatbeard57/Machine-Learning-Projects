@@ -1,0 +1,15 @@
+services:
+  habitat:
+    build: .
+    image: habitat:local
+    container_name: habitat
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      # localhost only by default. To let your phone in: HABITAT_BIND=0.0.0.0 and set HABITAT_TOKEN.
+      - "${HABITAT_BIND:-127.0.0.1}:8000:8000"
+    volumes:
+      - ./data:/data                     # database + drop Kindle exports into ./data/imports
+      - ./config:/app/config:ro          # edit config/habitat.yaml, then `docker compose restart`

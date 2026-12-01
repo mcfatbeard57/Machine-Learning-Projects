@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habitat</title>
+    <meta name="description" content="Your avatar, your rooms, five talking animals and your streaks - in 3D." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231a2e'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='%23ff8a3d'/%3E%3Crect x='27' y='37' width='10' height='13' fill='%23231a2e'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <header id="hud-top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Habitat</span>
+        <span id="demo-badge" class="demo-badge" hidden>Demo data</span>
+      </div>
+      <div id="streaks" class="streaks" aria-label="Streaks"></div>
+    </header>
+
+    <div id="now-card" class="now-card" aria-live="polite">
+      <div class="now-label" id="now-label">Loading…</div>
+      <div class="now-meta" id="now-meta"></div>
+    </div>
+
+    <aside id="panel" class="panel">
+      <div class="panel-tabs" role="tablist">
+        <button class="tab active" data-tab="insights" role="tab">Insights</button>
+        <button class="tab" data-tab="vision" role="tab">Vision</button>
+        <button class="tab" data-tab="reading" role="tab">Reading</button>
+        <button class="tab" data-tab="settings" role="tab" aria-label="Settings">Setup</button>
+        <button class="panel-toggle" id="panel-toggle" aria-label="Collapse panel">›</button>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+
+    <nav id="rooms-nav" class="rooms-nav" aria-label="Rooms"></nav>
+
+    <div id="dock" class="dock" aria-label="Animal companions">
+      <canvas id="dock-canvas"></canvas>
+      <div id="dock-bubbles"></div>
+    </div>
+
+    <div id="wallpaper-bar" class="wallpaper-bar" hidden>
+      <button id="wp-play" class="btn">▶ Replay 12 months</button>
+      <input id="wp-month" type="range" min="0" max="11" value="11" aria-label="Month" />
+      <span id="wp-month-label" class="wp-label"></span>
+      <button id="wp-export" class="btn primary">Save 4K wallpaper</button>
+      <button id="wp-close" class="btn">Close</button>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

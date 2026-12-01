@@ -1,0 +1,49 @@
+# Habitat - your personal settings. Edit freely; restart the container to apply.
+# Secrets (Google OAuth client, tokens, API keys) go in .env, never here.
+
+timezone: UTC                  # set yours (IANA name, e.g. America/New_York) - decides when "today" starts
+
+targets:
+  steps: 8000                  # daily steps that count toward the streak
+  sleep_hours: 7.0             # a night counts when you sleep at least this long
+  reading_minutes: 10          # minutes of reading that keep the reading streak alive
+
+# The animals stay quiet about an unfinished habit until this local time
+nag_after:
+  steps: "18:00"
+  duolingo: "19:00"
+  reading: "20:00"
+
+avatar:
+  name: You                    # what the animals call you
+  skin: "#c98e6b"
+  hair: "#2a1a12"
+  shirt: "#3f6fd8"
+  pants: "#2b2f3a"
+  shoes: "#eeeeee"
+  height: 1.75                 # metres; the animals are scaled against the screen, not you
+
+# Where the avatar is when your phone hasn't said otherwise.
+# Activities: sleep, walk, workout, language, reading, vision, work, idle
+schedule:
+  - { from: "23:00", to: "07:00", activity: sleep }
+  - { from: "07:00", to: "07:20", activity: vision }
+  - { from: "07:20", to: "08:00", activity: walk }
+  - { from: "08:00", to: "08:20", activity: language }
+  - { from: "09:00", to: "18:00", activity: work }
+  - { from: "18:00", to: "18:45", activity: walk }
+  - { from: "21:30", to: "23:00", activity: reading }
+
+# Vision board. horizon_weeks is your 6- or 8-week window; start defaults to today.
+# metrics: steps_avg, steps_total, sleep_avg_hours, sleep_nights_on_target, duolingo_streak,
+#          reading_minutes, pages_read, reading_days, manual
+goals:
+  - { id: walk-10k, title: "Walk 10k a day", metric: steps_avg, target: 10000, horizon_weeks: 6, color: "#ff8a3d" }
+  - { id: sleep-7-5, title: "Sleep 7.5 hours", metric: sleep_avg_hours, target: 7.5, horizon_weeks: 8, color: "#ff5d8f" }
+  - { id: duo-90, title: "90-day language streak", metric: duolingo_streak, target: 90, horizon_weeks: 8, color: "#6cc551" }
+  - { id: pages-1500, title: "Read 1,500 pages", metric: pages_read, target: 1500, horizon_weeks: 6, color: "#5ad1c9" }
+
+companions:
+  scale: 0.1                   # each animal is 1/10 of the screen height
+  voice: false                 # browser text-to-speech; you can also toggle it in the app
+  llm: auto                    # auto = Claude writes the lines when ANTHROPIC_API_KEY is set; off = templates only
